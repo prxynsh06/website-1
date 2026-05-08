@@ -1,0 +1,1122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evergreen Academy</title>
+
+  <!-- Google Fonts: Playfair Display (headings) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ===================================================
+       CSS CUSTOM PROPERTIES (Color Tokens & Typography)
+       - Change --clr-primary to retheme the entire site
+    =================================================== */
+    :root {
+      --clr-primary:   #1a4e8a;   /* Deep navy blue */
+      --clr-accent:    #e8a020;   /* Warm gold accent */
+      --clr-bg:        #f5f7fb;   /* Light page background */
+      --clr-surface:   #ffffff;   /* Card / section surfaces */
+      --clr-text:      #1c2331;   /* Main text colour */
+      --clr-muted:     #637081;   /* Subtitle / meta text */
+      --clr-border:    #dce3ed;   /* Borders & dividers */
+
+      --ff-heading: 'Playfair Display', Georgia, serif;
+      --ff-body:    'DM Sans', Arial, sans-serif;
+
+      --radius: 12px;
+      --shadow: 0 4px 24px rgba(26,78,138,.10);
+      --transition: .25s ease;
+    }
+
+    /* ===================================================
+       RESET & BASE
+    =================================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--ff-body);
+      background: var(--clr-bg);
+      color: var(--clr-text);
+      line-height: 1.7;
+    }
+
+    img { max-width: 100%; display: block; }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ===================================================
+       UTILITY CLASSES
+    =================================================== */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Every section gets generous vertical breathing room */
+    .section {
+      padding: 80px 0;
+    }
+
+    .section-label {
+      font-family: var(--ff-body);
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--clr-accent);
+      margin-bottom: .5rem;
+    }
+
+    .section-title {
+      font-family: var(--ff-heading);
+      font-size: clamp(1.75rem, 4vw, 2.6rem);
+      font-weight: 900;
+      color: var(--clr-primary);
+      margin-bottom: 1rem;
+    }
+
+    .section-sub {
+      color: var(--clr-muted);
+      max-width: 540px;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Primary Button */
+    .btn {
+      display: inline-block;
+      padding: .75rem 1.75rem;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+      border: none;
+      font-family: var(--ff-body);
+      font-size: 1rem;
+    }
+
+    .btn-primary {
+      background: var(--clr-primary);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(26,78,138,.30);
+    }
+
+    /* Hover: lift + darken */
+    .btn-primary:hover {
+      background: #13376a;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(26,78,138,.40);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--clr-accent);
+      color: var(--clr-accent);
+    }
+
+    .btn-outline:hover {
+      background: var(--clr-accent);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* ===================================================
+       NAVIGATION / HEADER
+       - Sticky at the top
+       - Hamburger menu for mobile
+    =================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: var(--clr-surface);
+      border-bottom: 1px solid var(--clr-border);
+      box-shadow: 0 2px 12px rgba(0,0,0,.06);
+    }
+
+    .navbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    /* School logo / name */
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+    }
+
+    .nav-brand .brand-icon {
+      width: 38px;
+      height: 38px;
+      background: var(--clr-primary);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+    }
+
+    .nav-brand .brand-name {
+      font-family: var(--ff-heading);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--clr-primary);
+    }
+
+    /* Desktop nav links */
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: .25rem;
+    }
+
+    .nav-links a {
+      padding: .5rem 1rem;
+      border-radius: 8px;
+      font-weight: 500;
+      font-size: .95rem;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    /* Hover effect on navigation links */
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: #eef3fb;
+      color: var(--clr-primary);
+    }
+
+    /* Hamburger button (visible only on small screens) */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--clr-text);
+      border-radius: 2px;
+      transition: all .3s ease;
+    }
+
+    /* Animates hamburger → X when open */
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile nav drawer */
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      background: var(--clr-surface);
+      border-top: 1px solid var(--clr-border);
+      padding: 1rem 1.5rem;
+      gap: .25rem;
+    }
+
+    .mobile-nav a {
+      padding: .65rem 1rem;
+      border-radius: 8px;
+      font-weight: 500;
+      transition: background var(--transition);
+    }
+
+    .mobile-nav a:hover { background: #eef3fb; color: var(--clr-primary); }
+
+    /* ===================================================
+       HERO / HOME SECTION
+    =================================================== */
+    #home {
+      padding: 80px 0 60px;
+      background: linear-gradient(135deg, #eef3fb 0%, #dce8f7 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Decorative background circle */
+    #home::before {
+      content: '';
+      position: absolute;
+      top: -120px; right: -120px;
+      width: 480px; height: 480px;
+      background: radial-gradient(circle, rgba(26,78,138,.10) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: rgba(232,160,32,.15);
+      color: var(--clr-accent);
+      border: 1px solid rgba(232,160,32,.30);
+      padding: .35rem 1rem;
+      border-radius: 50px;
+      font-size: .82rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-title {
+      font-family: var(--ff-heading);
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1.15;
+      color: var(--clr-primary);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-title span { color: var(--clr-accent); }
+
+    .hero-desc {
+      color: var(--clr-muted);
+      font-size: 1.05rem;
+      margin-bottom: 2rem;
+      max-width: 440px;
+    }
+
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    /* Welcome popup triggered by JS */
+    #welcome-box {
+      display: none;  /* hidden by default — JS shows it */
+      margin-top: 1.5rem;
+      padding: 1rem 1.5rem;
+      background: #fff;
+      border-left: 4px solid var(--clr-accent);
+      border-radius: 8px;
+      font-weight: 600;
+      color: var(--clr-primary);
+      box-shadow: var(--shadow);
+      animation: fadeIn .4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Illustrated "banner image" built with CSS (no external image needed) */
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-card {
+      background: var(--clr-primary);
+      border-radius: 20px;
+      padding: 2.5rem;
+      color: #fff;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(26,78,138,.25);
+    }
+
+    .hero-card .school-icon { font-size: 5rem; margin-bottom: 1rem; }
+
+    .hero-card h3 {
+      font-family: var(--ff-heading);
+      font-size: 1.5rem;
+      margin-bottom: .5rem;
+    }
+
+    .hero-card p { font-size: .9rem; opacity: .75; }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .75rem;
+      margin-top: 1.25rem;
+    }
+
+    .stat-box {
+      background: rgba(255,255,255,.12);
+      border-radius: 10px;
+      padding: .75rem .5rem;
+    }
+
+    .stat-box .num {
+      font-family: var(--ff-heading);
+      font-size: 1.4rem;
+      font-weight: 900;
+    }
+
+    .stat-box .lbl { font-size: .72rem; opacity: .75; }
+
+    /* ===================================================
+       ABOUT SECTION
+    =================================================== */
+    #about { background: var(--clr-surface); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    /* Left column: illustrated badge */
+    .about-visual {
+      display: flex;
+      justify-content: center;
+    }
+
+    .about-badge {
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #eef3fb, #dce8f7);
+      display: grid;
+      place-items: center;
+      font-size: 7rem;
+      box-shadow: 0 12px 40px rgba(26,78,138,.12);
+      border: 6px solid var(--clr-border);
+    }
+
+    /* Pill-shaped value chips */
+    .value-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      margin-top: 1.5rem;
+    }
+
+    .chip {
+      background: #eef3fb;
+      color: var(--clr-primary);
+      border: 1px solid var(--clr-border);
+      padding: .35rem 1rem;
+      border-radius: 50px;
+      font-size: .85rem;
+      font-weight: 500;
+    }
+
+    /* ===================================================
+       COURSES SECTION
+    =================================================== */
+    #courses { background: var(--clr-bg); }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    /* Individual course card */
+    .course-card {
+      background: var(--clr-surface);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: transform var(--transition), box-shadow var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Hover: card lifts */
+    .course-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+    }
+
+    /* Decorative top stripe */
+    .course-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--stripe, var(--clr-primary));
+      border-radius: var(--radius) var(--radius) 0 0;
+    }
+
+    .course-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+
+    .course-title {
+      font-family: var(--ff-heading);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--clr-primary);
+      margin-bottom: .5rem;
+    }
+
+    .course-desc { color: var(--clr-muted); font-size: .9rem; margin-bottom: 1.25rem; }
+
+    .course-meta {
+      display: flex;
+      gap: 1rem;
+      font-size: .8rem;
+      color: var(--clr-muted);
+    }
+
+    .course-meta span { display: flex; align-items: center; gap: .3rem; }
+
+    /* ===================================================
+       CONTACT SECTION
+    =================================================== */
+    #contact { background: var(--clr-surface); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .contact-info h3 {
+      font-family: var(--ff-heading);
+      font-size: 1.4rem;
+      color: var(--clr-primary);
+      margin-bottom: 1rem;
+    }
+
+    .contact-info p { color: var(--clr-muted); margin-bottom: 1.5rem; }
+
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: .75rem;
+      margin-bottom: 1rem;
+    }
+
+    .info-icon {
+      width: 40px; height: 40px;
+      background: #eef3fb;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .info-text strong { display: block; font-weight: 600; margin-bottom: .1rem; }
+    .info-text span { color: var(--clr-muted); font-size: .9rem; }
+
+    /* Contact Form */
+    .contact-form {
+      background: var(--clr-bg);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+    }
+
+    .form-group { margin-bottom: 1.25rem; }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: .9rem;
+      margin-bottom: .4rem;
+    }
+
+    /* Input & textarea styling */
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: .75rem 1rem;
+      border: 1.5px solid var(--clr-border);
+      border-radius: 8px;
+      font-family: var(--ff-body);
+      font-size: .95rem;
+      background: var(--clr-surface);
+      transition: border-color var(--transition), box-shadow var(--transition);
+      color: var(--clr-text);
+    }
+
+    /* Focus ring on inputs */
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--clr-primary);
+      box-shadow: 0 0 0 3px rgba(26,78,138,.12);
+    }
+
+    /* Red border for invalid fields — toggled by JS */
+    .form-group input.invalid,
+    .form-group textarea.invalid {
+      border-color: #e03e3e;
+      box-shadow: 0 0 0 3px rgba(224,62,62,.12);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 120px; }
+
+    /* Error message text under a field */
+    .error-msg {
+      display: none;     /* shown by JS when validation fails */
+      font-size: .8rem;
+      color: #e03e3e;
+      margin-top: .3rem;
+    }
+
+    /* Success alert shown after submission */
+    #form-success {
+      display: none;
+      background: #e9faf2;
+      border: 1.5px solid #34c98a;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      color: #1a7a52;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      animation: fadeIn .4s ease;
+    }
+
+    /* ===================================================
+       FOOTER
+    =================================================== */
+    footer {
+      background: var(--clr-primary);
+      color: rgba(255,255,255,.75);
+      padding: 2.5rem 0;
+      text-align: center;
+    }
+
+    footer .brand-name { color: #fff; font-family: var(--ff-heading); font-size: 1.2rem; }
+
+    footer p { font-size: .85rem; margin-top: .5rem; }
+
+    /* ===================================================
+       RESPONSIVE — MOBILE BREAKPOINTS
+    =================================================== */
+    @media (max-width: 768px) {
+      /* Hide desktop links, show hamburger */
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      /* Show mobile nav when .open is added by JS */
+      .mobile-nav.open { display: flex; }
+
+      /* Stack hero columns */
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-visual { order: -1; }
+      .hero-card { padding: 1.75rem; }
+
+      /* Stack about columns */
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .about-badge { width: 200px; height: 200px; font-size: 5rem; }
+
+      /* Stack contact columns */
+      .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================================================
+       NAVBAR
+  ================================================ -->
+  <nav class="navbar" role="navigation" aria-label="Main Navigation">
+    <div class="container">
+
+      <!-- School brand / logo -->
+      <div class="nav-brand">
+        <div class="brand-icon" aria-hidden="true">🎓</div>
+        <span class="brand-name">Evergreen Academy</span>
+      </div>
+
+      <!-- Desktop navigation links -->
+      <ul class="nav-links" role="list">
+        <li><a href="#home"    class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <!-- Hamburger button (mobile only) -->
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile slide-down nav -->
+    <div class="mobile-nav" id="mobile-nav" role="list">
+      <a href="#home"    onclick="closeMobileNav()">Home</a>
+      <a href="#about"   onclick="closeMobileNav()">About</a>
+      <a href="#courses" onclick="closeMobileNav()">Courses</a>
+      <a href="#contact" onclick="closeMobileNav()">Contact</a>
+    </div>
+  </nav>
+
+
+  <!-- ================================================
+       HOME / HERO SECTION
+  ================================================ -->
+  <section id="home" class="section" aria-label="Home">
+    <div class="container">
+      <div class="hero-grid">
+
+        <!-- Left: welcome text & CTA buttons -->
+        <div class="hero-content">
+          <div class="hero-tag">✨ Welcome to Excellence</div>
+
+          <h1 class="hero-title">
+            Shaping <span>Tomorrow's</span><br>Leaders Today
+          </h1>
+
+          <p class="hero-desc">
+            At Evergreen Academy, we believe every student carries the potential
+            for greatness. Our dedicated educators and rich curriculum help
+            learners thrive in academics, sports, and the arts.
+          </p>
+
+          <div class="hero-actions">
+            <!-- This button triggers the JS welcome message below -->
+            <button class="btn btn-primary" onclick="showWelcome()">
+              Get Started
+            </button>
+            <a href="#courses" class="btn btn-outline">Explore Courses</a>
+          </div>
+
+          <!-- Hidden welcome box shown when "Get Started" is clicked -->
+          <div id="welcome-box" role="alert">
+            🎉 Welcome to Evergreen Academy! We're glad you're here.
+          </div>
+        </div>
+
+        <!-- Right: visual card with stats -->
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-card">
+            <div class="school-icon">🏫</div>
+            <h3>Evergreen Academy</h3>
+            <p>Est. 1998 · A tradition of learning</p>
+
+            <div class="hero-stats">
+              <div class="stat-box">
+                <div class="num">1.2k</div>
+                <div class="lbl">Students</div>
+              </div>
+              <div class="stat-box">
+                <div class="num">80+</div>
+                <div class="lbl">Teachers</div>
+              </div>
+              <div class="stat-box">
+                <div class="num">25+</div>
+                <div class="lbl">Courses</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================================================
+       ABOUT SECTION
+  ================================================ -->
+  <section id="about" class="section" aria-label="About">
+    <div class="container">
+      <div class="about-grid">
+
+        <!-- Left: illustrated badge -->
+        <div class="about-visual">
+          <div class="about-badge" aria-hidden="true">📚</div>
+        </div>
+
+        <!-- Right: descriptive text -->
+        <div class="about-text">
+          <p class="section-label">Who We Are</p>
+          <h2 class="section-title">A School Built on Values &amp; Vision</h2>
+          <p class="section-sub">
+            Founded in 1998, Evergreen Academy has spent over two decades nurturing
+            curious minds and compassionate hearts. Our campus offers a safe,
+            inclusive environment where every child is celebrated.
+          </p>
+
+          <p style="color:var(--clr-muted); margin-bottom:1rem;">
+            Our faculty hold advanced degrees and receive continuous professional
+            development to ensure the most up-to-date, engaging teaching methods.
+            Small class sizes allow for personalised attention, and our
+            after-school programmes extend learning beyond the bell.
+          </p>
+
+          <p style="color:var(--clr-muted);">
+            We partner with families and communities to build resilient, creative
+            graduates who are ready for university and life alike.
+          </p>
+
+          <!-- Value chips / tags -->
+          <div class="value-chips" role="list" aria-label="Our values">
+            <span class="chip">🌱 Integrity</span>
+            <span class="chip">🤝 Inclusion</span>
+            <span class="chip">💡 Innovation</span>
+            <span class="chip">🏆 Excellence</span>
+            <span class="chip">🌍 Global Mindset</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================================================
+       COURSES SECTION
+  ================================================ -->
+  <section id="courses" class="section" aria-label="Courses">
+    <div class="container">
+      <p class="section-label">What We Offer</p>
+      <h2 class="section-title">Our Courses</h2>
+      <p class="section-sub">
+        Explore a wide range of subjects designed to challenge, inspire,
+        and prepare students for a rapidly changing world.
+      </p>
+
+      <div class="courses-grid">
+
+        <!-- Course Card 1 -->
+        <article class="course-card" style="--stripe:#1a4e8a;">
+          <div class="course-icon" aria-hidden="true">🔬</div>
+          <h3 class="course-title">Science &amp; Technology</h3>
+          <p class="course-desc">
+            Hands-on experiments, coding workshops, and robotics labs that
+            build critical thinking and problem-solving skills.
+          </p>
+          <div class="course-meta">
+            <span>📅 Full Year</span>
+            <span>👩‍🎓 Grades 6–12</span>
+          </div>
+        </article>
+
+        <!-- Course Card 2 -->
+        <article class="course-card" style="--stripe:#e8a020;">
+          <div class="course-icon" aria-hidden="true">📐</div>
+          <h3 class="course-title">Mathematics</h3>
+          <p class="course-desc">
+            From foundational numeracy to advanced calculus and statistics —
+            taught through real-world applications and interactive tools.
+          </p>
+          <div class="course-meta">
+            <span>📅 Full Year</span>
+            <span>👩‍🎓 All Grades</span>
+          </div>
+        </article>
+
+        <!-- Course Card 3 -->
+        <article class="course-card" style="--stripe:#27ae60;">
+          <div class="course-icon" aria-hidden="true">🌍</div>
+          <h3 class="course-title">Social Studies &amp; Geography</h3>
+          <p class="course-desc">
+            Explore world history, civics, economics, and geography to become
+            an informed, empathetic global citizen.
+          </p>
+          <div class="course-meta">
+            <span>📅 Full Year</span>
+            <span>👩‍🎓 Grades 5–10</span>
+          </div>
+        </article>
+
+        <!-- Course Card 4 -->
+        <article class="course-card" style="--stripe:#8e44ad;">
+          <div class="course-icon" aria-hidden="true">🎨</div>
+          <h3 class="course-title">Arts &amp; Design</h3>
+          <p class="course-desc">
+            Painting, sculpture, graphic design, and digital art — nurturing
+            creativity and self-expression at every level.
+          </p>
+          <div class="course-meta">
+            <span>📅 Semester</span>
+            <span>👩‍🎓 Grades 4–12</span>
+          </div>
+        </article>
+
+        <!-- Course Card 5 -->
+        <article class="course-card" style="--stripe:#e74c3c;">
+          <div class="course-icon" aria-hidden="true">📖</div>
+          <h3 class="course-title">Languages &amp; Literature</h3>
+          <p class="course-desc">
+            English, Hindi, and regional languages, plus a rich selection of
+            classic and contemporary literature.
+          </p>
+          <div class="course-meta">
+            <span>📅 Full Year</span>
+            <span>👩‍🎓 All Grades</span>
+          </div>
+        </article>
+
+        <!-- Course Card 6 -->
+        <article class="course-card" style="--stripe:#16a085;">
+          <div class="course-icon" aria-hidden="true">⚽</div>
+          <h3 class="course-title">Physical Education &amp; Sports</h3>
+          <p class="course-desc">
+            Cricket, football, swimming, yoga, and more — developing
+            teamwork, discipline, and a healthy lifestyle.
+          </p>
+          <div class="course-meta">
+            <span>📅 Year-round</span>
+            <span>👩‍🎓 All Grades</span>
+          </div>
+        </article>
+
+      </div><!-- /.courses-grid -->
+    </div>
+  </section>
+
+
+  <!-- ================================================
+       CONTACT SECTION
+  ================================================ -->
+  <section id="contact" class="section" aria-label="Contact">
+    <div class="container">
+      <p class="section-label">Get In Touch</p>
+      <h2 class="section-title">Contact Us</h2>
+      <p class="section-sub">
+        Have a question or want to schedule a visit? We'd love to hear from you.
+      </p>
+
+      <div class="contact-grid">
+
+        <!-- Left: contact information -->
+        <div class="contact-info">
+          <h3>Reach Out Anytime</h3>
+          <p>Our admissions office is open Monday–Saturday, 8 AM to 4 PM.</p>
+
+          <div class="info-item">
+            <div class="info-icon" aria-hidden="true">📍</div>
+            <div class="info-text">
+              <strong>Address</strong>
+              <span>12 Greenfield Road, Education District, Punjab 141001</span>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon" aria-hidden="true">📞</div>
+            <div class="info-text">
+              <strong>Phone</strong>
+              <span>+91 161 234 5678</span>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon" aria-hidden="true">✉️</div>
+            <div class="info-text">
+              <strong>Email</strong>
+              <span>info@evergreenacademy.edu</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: contact form -->
+        <div class="contact-form">
+
+          <!-- Success message (hidden by default, shown by JS on submit) -->
+          <div id="form-success" role="alert">
+            ✅ Thank you! Your message has been sent. We'll get back to you soon.
+          </div>
+
+          <!-- The contact form -->
+          <form id="contact-form" novalidate>
+
+            <!-- Name field -->
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" placeholder="e.g. Arjun Sharma" />
+              <span class="error-msg" id="name-error">Please enter your full name.</span>
+            </div>
+
+            <!-- Email field -->
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" placeholder="you@example.com" />
+              <span class="error-msg" id="email-error">Please enter a valid email address.</span>
+            </div>
+
+            <!-- Message field -->
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" placeholder="Write your message here…"></textarea>
+              <span class="error-msg" id="message-error">Please enter a message.</span>
+            </div>
+
+            <!-- Submit button -->
+            <button type="submit" class="btn btn-primary" style="width:100%;">
+              Send Message 🚀
+            </button>
+          </form>
+        </div>
+
+      </div><!-- /.contact-grid -->
+    </div>
+  </section>
+
+
+  <!-- ================================================
+       FOOTER
+  ================================================ -->
+  <footer>
+    <div class="container">
+      <div class="brand-name">🎓 Evergreen Academy</div>
+      <p>© 2025 Evergreen Academy. All rights reserved. · Crafted with ❤️ for learning.</p>
+    </div>
+  </footer>
+
+
+  <!-- ================================================
+       JAVASCRIPT
+       Sections:
+         1. Hamburger menu toggle
+         2. Active nav link highlighting on scroll
+         3. Welcome box toggle (hero button)
+         4. Contact form validation & submission
+  ================================================ -->
+  <script>
+    /* --------------------------------------------------
+       1. HAMBURGER MENU TOGGLE
+       Toggles the mobile nav drawer open/closed
+    -------------------------------------------------- */
+    const hamburger  = document.getElementById('hamburger');
+    const mobileNav  = document.getElementById('mobile-nav');
+
+    hamburger.addEventListener('click', function () {
+      const isOpen = mobileNav.classList.toggle('open');   // toggle .open class
+      hamburger.classList.toggle('open', isOpen);          // animate burger → X
+      hamburger.setAttribute('aria-expanded', isOpen);     // accessibility
+    });
+
+    /* Close mobile nav (called when a link is clicked) */
+    function closeMobileNav() {
+      mobileNav.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+    }
+
+    /* --------------------------------------------------
+       2. ACTIVE NAV LINK ON SCROLL
+       Watches which section is in view and highlights
+       the matching nav link
+    -------------------------------------------------- */
+    const sections  = document.querySelectorAll('section[id]');
+    const navLinks  = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', function () {
+      let currentId = '';
+
+      /* Loop through all sections and find the one currently visible */
+      sections.forEach(section => {
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= 120) {
+          currentId = section.id;   // section is at or above the viewport mid-point
+        }
+      });
+
+      /* Remove 'active' from all links then add to the matching one */
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + currentId) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    /* --------------------------------------------------
+       3. WELCOME BOX (Hero "Get Started" button)
+       Shows a warm welcome message with a smooth animation
+    -------------------------------------------------- */
+    function showWelcome() {
+      const box = document.getElementById('welcome-box');
+
+      if (box.style.display === 'block') {
+        /* If already visible, hide it */
+        box.style.display = 'none';
+      } else {
+        /* Otherwise, show it (CSS handles the fadeIn animation) */
+        box.style.display = 'block';
+      }
+    }
+
+    /* --------------------------------------------------
+       4. CONTACT FORM VALIDATION & SUBMISSION
+       - Checks that all fields are filled
+       - Validates the email format with a regex
+       - Shows per-field error messages
+       - Shows a success alert on valid submission
+    -------------------------------------------------- */
+    const form    = document.getElementById('contact-form');
+    const success = document.getElementById('form-success');
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();   // stop the default browser page-reload
+
+      /* Grab input values (trimmed of leading/trailing spaces) */
+      const nameVal    = document.getElementById('name').value.trim();
+      const emailVal   = document.getElementById('email').value.trim();
+      const messageVal = document.getElementById('message').value.trim();
+
+      /* Reset: remove previous error states */
+      clearErrors();
+
+      let valid = true;   // assume valid; set to false if any check fails
+
+      /* --- Validate Name (must not be empty) --- */
+      if (nameVal === '') {
+        showError('name', 'name-error');
+        valid = false;
+      }
+
+      /* --- Validate Email (must match email pattern) --- */
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(emailVal)) {
+        showError('email', 'email-error');
+        valid = false;
+      }
+
+      /* --- Validate Message (must not be empty) --- */
+      if (messageVal === '') {
+        showError('message', 'message-error');
+        valid = false;
+      }
+
+      /* If all validations pass, submit the form */
+      if (valid) {
+        success.style.display = 'block';   // show success banner
+        form.reset();                       // clear all fields
+        window.alert('✅ Message sent successfully! We will contact you soon.');
+      }
+    });
+
+    /* Helper: mark a field as invalid and show its error message */
+    function showError(fieldId, errorId) {
+      document.getElementById(fieldId).classList.add('invalid');
+      document.getElementById(errorId).style.display = 'block';
+    }
+
+    /* Helper: clear all invalid states and hide all error messages */
+    function clearErrors() {
+      const inputs = form.querySelectorAll('input, textarea');
+      const errors = form.querySelectorAll('.error-msg');
+
+      inputs.forEach(el => el.classList.remove('invalid'));
+      errors.forEach(el => el.style.display = 'none');
+      success.style.display = 'none';   // also hide any previous success banner
+    }
+
+    /* Remove red border on an input as soon as the user starts typing */
+    form.querySelectorAll('input, textarea').forEach(el => {
+      el.addEventListener('input', function () {
+        el.classList.remove('invalid');
+      });
+    });
+  </script>
+</body>
+</html>
